@@ -1,0 +1,29 @@
+services:
+  db:
+    image: postgres
+    environment:
+      - POSTGRES_PASSWORD=hunter2
+      - POSTGRES_USER=app
+    ports:
+      - "5432:5432"
+    volumes:
+      - /var/lib/postgresql/data
+      - pgdata:/backup
+    healthcheck:
+      test: ["CMD", "pg_isready"]
+
+  agent:
+    image: example/agent:latest
+    privileged: true
+    network_mode: host
+    restart: "no"
+    cap_add:
+      - SYS_ADMIN
+      - CHOWN
+    depends_on:
+      - db
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /etc:/host/etc:ro
+    healthcheck:
+      disable: true

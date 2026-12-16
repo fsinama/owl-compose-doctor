@@ -1,0 +1,54 @@
+{
+  "name": "owl-compose-doctor",
+  "version": "0.1.0",
+  "description": "CLI auditor for docker-compose.yml files checking security, healthchecks, resource limits, and volume hygiene.",
+  "license": "MIT",
+  "author": "Florian Sinama",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fsinama/owl-compose-doctor.git"
+  },
+  "keywords": [
+    "docker",
+    "docker-compose",
+    "audit",
+    "security",
+    "lint",
+    "cli"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "owl-compose-doctor": "./dist/bin.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "prepare": "npm run build",
+    "lint": "biome check . && tsc -p tsconfig.json",
+    "format": "biome check --write .",
+    "test": "node --test \"test/**/*.test.ts\""
+  },
+  "dependencies": {
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.11",
+    "@types/node": "^22.20.8",
+    "typescript": "^7.0.2"
+  }
+}
